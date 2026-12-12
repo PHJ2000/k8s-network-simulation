@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+
+scrape_configs:
+  - job_name: gilmok
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["gilmok:8827"]
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "gilmok_.*"
+        action: keep

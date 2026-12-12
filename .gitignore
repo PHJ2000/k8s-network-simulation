@@ -1,0 +1,10 @@
+backend/target/
+node_modules/
+*.log
+*.csv
+*.jar
+/.idea/
+*.iml
+.env
+local-data/
+dist/

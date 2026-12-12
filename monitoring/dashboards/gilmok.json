@@ -1,0 +1,730 @@
+{
+  "title": "Gilmok · 가상 경로 실험",
+  "uid": "gilmok-compare",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "5s",
+  "editable": false,
+  "timezone": "browser",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "tags": [
+    "gilmok"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "수집 상태 · 1 정상",
+      "description": "수집기가 서버에 연결되면 1입니다.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "up{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#4ABAA6"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "완료한 비교",
+      "description": "서버 부팅 이후 누적 비교 횟수입니다.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_runs_total{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#4ABAA6"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "최근 실험 이후",
+      "description": "마지막으로 계산을 마친 시각부터 경과한 실제 시간입니다.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "time() - (gilmok_last_timestamp_seconds{job=\"gilmok\"} > 0)",
+          "refId": "A",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#4ABAA6"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "평균 계산 시간",
+      "description": "서버 시작 이후 누적 계산 소요 시간의 평균입니다.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_solve_seconds_sum{job=\"gilmok\"} / (gilmok_solve_seconds_count{job=\"gilmok\"} > 0)",
+          "refId": "A",
+          "legendFormat": "",
+          "instant": true,
+          "range": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#4ABAA6"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "last"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "폐기율 · 최근 실험",
+      "description": "가로축은 수집 시각입니다. 계산이 끝난 마지막 비교의 정책별 집계가 다음 실험까지 유지됩니다. 가상 초별 값은 길목 화면에서 확인하세요.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_last_drop_ratio{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "{{strategy}}",
+          "instant": false,
+          "range": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic",
+            "fixedColor": "#4ABAA6"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 5,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FIXED"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "고정 경로"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFA757"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RATIO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "용량 비례"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B1A6FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ADAPTIVE"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "대기열 반영"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4BD5AA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "평균 처리량 · Mbps · 최근 실험",
+      "description": "가로축은 수집 시각입니다. 계산이 끝난 마지막 비교의 정책별 집계가 다음 실험까지 유지됩니다. 가상 초별 값은 길목 화면에서 확인하세요.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_last_delivered_mbps{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "{{strategy}}",
+          "instant": false,
+          "range": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic",
+            "fixedColor": "#4ABAA6"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 5,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FIXED"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "고정 경로"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFA757"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RATIO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "용량 비례"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B1A6FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ADAPTIVE"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "대기열 반영"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4BD5AA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "전달 프레임 P95 대기 · 최근 실험",
+      "description": "가로축은 수집 시각입니다. 계산이 끝난 마지막 비교의 정책별 집계가 다음 실험까지 유지됩니다. 가상 초별 값은 길목 화면에서 확인하세요.",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_last_p95_seconds{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "{{strategy}}",
+          "instant": false,
+          "range": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic",
+            "fixedColor": "#4ABAA6"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 5,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FIXED"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "고정 경로"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFA757"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RATIO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "용량 비례"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B1A6FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ADAPTIVE"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "대기열 반영"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4BD5AA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "종료 시 남은 프레임 · 최근 실험",
+      "description": "가로축은 수집 시각입니다. 계산이 끝난 마지막 비교의 정책별 집계가 다음 실험까지 유지됩니다. 가상 초별 값은 길목 화면에서 확인하세요.",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "gilmok-prom"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "gilmok-prom"
+          },
+          "expr": "gilmok_last_backlog_frames{job=\"gilmok\"}",
+          "refId": "A",
+          "legendFormat": "{{strategy}}",
+          "instant": false,
+          "range": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "min": 0,
+          "color": {
+            "mode": "palette-classic",
+            "fixedColor": "#4ABAA6"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "fillOpacity": 5,
+            "lineWidth": 2,
+            "showPoints": "never",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FIXED"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "고정 경로"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFA757"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RATIO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "용량 비례"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B1A6FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ADAPTIVE"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "대기열 반영"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4BD5AA"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    }
+  ]
+}

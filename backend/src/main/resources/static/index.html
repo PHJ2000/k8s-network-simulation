@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>길목 · 네트워크 실험실</title>
+    <link rel="icon" href="/symbol.svg" />
+    <link rel="stylesheet" href="/gilmok.css" />
+    <script type="module" src="/desk.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#lab">실험으로</a>
+    <header class="site">
+      <div class="frame bar">
+        <div class="brand">
+          <img src="/symbol.svg" alt="" width="38" height="38" /><b>길목</b
+          ><span>네트워크 실험실</span>
+        </div>
+        <nav aria-label="파일과 안내">
+          <button id="help" class="plain">
+            <i data-i="help"></i>실험 안내
+          </button>
+          <button id="import"><i data-i="open"></i>불러오기</button>
+          <button id="export" disabled><i data-i="save"></i>결과 저장</button>
+        </nav>
+      </div>
+    </header>
+    <main class="frame" id="lab">
+      <noscript>브라우저에서 JavaScript를 켜고 다시 열어 주세요.</noscript>
+      <div class="title">
+        <div>
+          <div class="eyebrow"><i data-i="lab"></i>가상 시뮬레이션</div>
+          <h1>두 경로의 혼잡 비교</h1>
+          <p id="caption">같은 수요로 세 가지 경로 정책을 실험합니다.</p>
+        </div>
+        <div class="scenario">
+          <label
+            ><span class="sr-only">가상 시나리오</span>
+            <select id="example" disabled>
+              <option value="peak">행사 시간대 집중</option>
+              <option value="outage">한쪽 경로 중단</option>
+              <option value="quiet">여유 있는 구간</option>
+              <option value="overload">양쪽 모두 포화</option>
+            </select>
+          </label>
+          <button id="edit" class="primary" disabled>
+            <i data-i="edit"></i>실험 설정
+          </button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden>
+        <span></span><button id="retry">다시 시도</button>
+      </div>
+      <div id="busy" role="status">실험 자료를 준비하고 있습니다.</div>
+      <div id="ready" hidden>
+        <div class="deck">
+          <section class="panel viewer" aria-label="경로 재생">
+            <div class="dark">
+              <div class="topology-head">
+                <div class="policy-title">
+                  <span class="mini-led"></span>
+                  <h2 id="policy"></h2>
+                </div>
+                <div class="signals" id="signals"></div>
+              </div>
+              <div id="map"></div>
+              <div class="outcome" id="moment"></div>
+            </div>
+            <div class="controls">
+              <button id="play" class="round" aria-label="재생"></button>
+              <button id="prev" class="plain compact" aria-label="1초 전">
+                <i data-i="back"></i>
+              </button>
+              <button id="next" class="plain compact" aria-label="1초 뒤">
+                <i data-i="next"></i>
+              </button>
+              <label class="rail">
+                <span class="sr-only">실험 시점</span>
+                <svg
+                  id="marks"
+                  viewBox="0 0 100 9"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                ></svg>
+                <input id="position" type="range" min="0" max="89" value="0" />
+              </label>
+              <output id="clock" for="position"></output>
+              <select id="speed" aria-label="재생 속도">
+                <option value="1">1배</option>
+                <option value="2" selected>2배</option>
+                <option value="4">4배</option>
+                <option value="8">8배</option>
+              </select>
+            </div>
+          </section>
+          <section class="strategies" aria-labelledby="strategy-title">
+            <div class="strategies-heading">
+              <h2 id="strategy-title">정책별 폐기율</h2>
+              <span class="muted" id="period"></span>
+            </div>
+            <div id="options"></div>
+            <p class="muted" id="explain-policy"></p>
+          </section>
+        </div>
+        <section class="panel trends">
+          <div class="between">
+            <h2 id="chart-title">시간별 폐기율</h2>
+            <div class="tabs" role="group" aria-label="그래프 지표">
+              <button data-metric="drop" aria-pressed="true">폐기율</button>
+              <button data-metric="queue" aria-pressed="false">대기열</button>
+              <button data-metric="rate" aria-pressed="false">처리량</button>
+            </div>
+          </div>
+          <div id="legend"></div>
+          <div id="chart"></div>
+          <p class="muted" id="chart-help">
+            그래프에서 보려는 시점을 선택하거나 재생 막대에서 방향키를
+            사용하세요.
+          </p>
+        </section>
+        <div class="bottom">
+          <section class="panel stats">
+            <div class="between">
+              <h2>전 기간 결과</h2>
+              <button id="jump"><i data-i="pin"></i>폐기량 최대 시점</button>
+            </div>
+            <div
+              class="scroll"
+              tabindex="0"
+              role="region"
+              aria-label="경로 정책별 전체 비교"
+              id="summary"
+            ></div>
+            <p class="muted" id="conservation"></p>
+          </section>
+          <section class="panel stats">
+            <div class="between"><h2 id="group-title">그룹별 결과</h2></div>
+            <div id="groups"></div>
+            <p class="muted">
+              대기 시간은 전달된 프레임만 집계합니다. 아직 남은 대기열과 함께
+              해석하세요.
+            </p>
+          </section>
+        </div>
+        <section class="panel configuration">
+          <div class="between">
+            <h2>실험 조건</h2>
+            <button id="duplicate"><i data-i="edit"></i>조건 바꾸기</button>
+          </div>
+          <p id="basis"></p>
+        </section>
+      </div>
+      <footer>
+        길목 1.0 · 100ms 간격의 가상 모델 · 실제 네트워크에 시험 트래픽을 보내지
+        않습니다.
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <header class="between">
+        <h2 id="dialogTitle"></h2>
+        <button
+          type="button"
+          id="close"
+          class="compact plain"
+          aria-label="닫기"
+        >
+          <i data-i="close"></i>
+        </button>
+      </header>
+      <div id="dialogBody"></div>
+      <p id="dialogError" role="alert" tabindex="-1"></p>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+services:
+  gilmok:
+    build: ./backend
+    image: ${GILMOK_IMAGE:-gilmok:1.0.0}
+    pull_policy: build
+    ports:
+      - "127.0.0.1:${GILMOK_PORT:-8827}:8827"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=48m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 128
+    cpus: 2.0
